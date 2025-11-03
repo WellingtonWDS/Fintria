@@ -20,6 +20,18 @@
       --smooth: 300ms;
       --shadow: 0 6px 20px rgba(3,7,18,0.6);
     }
+    /* Light theme overrides */
+    [data-theme="light"]{
+      --bg:#ffffff;
+      --panel:#f8fafc; /* alto contraste sobre o fundo */
+      --panel-alt:#dadada; /* tom levemente mais escuro para alternar */
+      --accent:#0b3948;
+      --emerald:#0f766e;
+      --silver:#0b0b0c; /* texto principal bem escuro */
+      --muted:#334155; /* texto secundário mais escuro */
+      --glass: rgba(0,0,0,0.06);
+      --shadow: 0 6px 20px rgba(0,0,0,0.18);
+    }
     html {
       scroll-behavior: smooth;
     }
@@ -36,6 +48,47 @@
       line-height:1.45;
       overflow-x: hidden;
     }
+    /* Fix inline heading colors on light theme */
+    /* Light: headings dark by default for contrast */
+    [data-theme="light"] h1,
+    [data-theme="light"] h2,
+    [data-theme="light"] h3,
+    [data-theme="light"] h4,
+    [data-theme="light"] h5,
+    [data-theme="light"] h6{ color:#0b0b0c !important }
+    /* Keep white text over image overlays in light theme */
+    [data-theme="light"] .splash-inner h1,
+    [data-theme="light"] .splash-inner p,
+    [data-theme="light"] .hero-image-overlay h3,
+    [data-theme="light"] .hero-image-overlay p,
+    [data-theme="light"] .parallax-content h3,
+    [data-theme="light"] .parallax-content p{ color:#ffffff !important }
+
+    /* Light: ensure readable text in "Quem somos" */
+    [data-theme="light"] #about h3{ color:#0b0b0c !important }
+    [data-theme="light"] #about .card h3,
+    [data-theme="light"] #about .card p,
+    [data-theme="light"] #about .card div{ color:#0b0b0c !important }
+    [data-theme="light"] #about .small{ color: var(--muted) !important }
+
+    /* Light: ensure readable text in "Depoimentos" */
+    [data-theme="light"] #testimonials h3{ color:#0b0b0c !important }
+    [data-theme="light"] #testimonials .test-item h5,
+    [data-theme="light"] #testimonials .test-item p{ color:#0b0b0c !important }
+    [data-theme="light"] #testimonials aside.card,
+    [data-theme="light"] #testimonials aside.card *{ color:#0b0b0c !important }
+    [data-theme="light"] .card{ border-color: rgba(0,0,0,0.12) }
+    [data-theme="light"] .btn.ghost{ border-color: rgba(0,0,0,0.18) }
+    [data-theme="light"] .btn.ghost:hover{ background: rgba(0,0,0,0.06) }
+    [data-theme="light"] .service,
+    [data-theme="light"] .pillar,
+    [data-theme="light"] .test-item{ border-color: rgba(0,0,0,0.12) }
+    [data-theme="light"] header{ background: rgba(255,255,255,0.85); border-bottom-color: rgba(0,0,0,0.12) }
+    [data-theme="light"] .mark{ box-shadow: var(--shadow) }
+    [data-theme="light"] .plan{ border-color: rgba(0,0,0,0.12) }
+    [data-theme="light"] section.alt{ background: var(--panel-alt) }
+    [data-theme="light"] .stat{ border-color: rgba(0,0,0,0.12) }
+    [data-theme="light"] .integrations{ border-color: rgba(0,0,0,0.1); background: rgba(0,0,0,0.02) }
 
     a{color:inherit;text-decoration:none}
     img{max-width:100%;height:auto;display:block}
@@ -79,13 +132,17 @@
     .plan .plan-features .icon{width:18px;height:18px;flex:0 0 18px;margin-top:1px}
     .plan .plan-features li.available{color:var(--silver)}
     .plan .plan-features li.unavailable{color:var(--muted);opacity:0.6;text-decoration:line-through}
+    /* Melhor legibilidade dos itens tachados no plano Prata apenas no modo claro */
+    [data-theme="light"] .plan.featured .plan-features li.unavailable{ color:#0b2638; opacity:0.95; }
     .plan .btn{width:100%;margin-top:16px}
     .plan.featured{background:rgba(7,16,24,0.5);border-color:rgba(255,255,255,0.12)}
 
     /* FAQ */
     .faq{max-width:var(--maxwidth);margin:0 auto;margin-top:24px}
-    .faq-item{border:1px solid rgba(255,255,255,0.05);border-radius:10px;background:rgba(255,255,255,0.02);margin-bottom:10px}
-    .faq-q{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .faq-item{border:1px solid rgba(255,255,255,0.12);border-radius:10px;background:rgba(255,255,255,0.03);margin-bottom:12px}
+    .faq-q{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:#fff}
+    .faq-q:hover{background:rgba(255,255,255,0.05)}
+    .faq-q:focus-visible{outline:2px solid rgba(255,255,255,0.35); outline-offset:2px; border-radius:8px}
     .faq-a{
       padding:0px 16px;color:var(--muted);
       padding-bottom: 10px;
@@ -94,6 +151,12 @@
       transition: max-height var(--smooth) ease, opacity var(--smooth) ease, padding var(--smooth) ease;
     }
     .faq-item.open .faq-a{opacity:1; padding:8px 16px 16px 16px}
+    
+    /* FAQ Light theme adjustments for contrast */
+    [data-theme="light"] .faq-item{border-color:rgba(0,0,0,0.14);background:rgba(0,0,0,0.02)}
+    [data-theme="light"] .faq-q{color:#0b0b0c}
+    [data-theme="light"] .faq-q:hover{background:rgba(0,0,0,0.06)}
+    [data-theme="light"] .faq-q:focus-visible{outline:2px solid rgba(0,0,0,0.35)}
 
     /* Floating WhatsApp */
     .whatsapp-float{
@@ -268,6 +331,7 @@
       box-shadow: 0 8px 30px rgba(3,20,30,0.45);
       border:none;
     }
+    [data-theme="light"] .btn.primary{ box-shadow: 0 8px 24px rgba(0,0,0,0.15) }
     .btn.primary:hover{
       transform:translateY(-2px);
       box-shadow: 0 12px 40px rgba(3,20,30,0.6);
@@ -532,6 +596,11 @@
     .muted{color:var(--muted);font-size:14px}
     .small{font-size:13px;color:var(--muted)}
 
+    /* Theme toggle button */
+    .theme-toggle{width:42px;height:42px;background:transparent;border-radius:8px;border:1px solid rgba(255,255,255,0.08);display:grid;place-items:center;cursor:pointer;color:var(--silver);transition:all var(--smooth)}
+    .theme-toggle:hover{background:var(--glass)}
+    [data-theme="light"] .theme-toggle{border-color: rgba(0,0,0,0.08)}
+
     /* Responsive */
     @media (max-width:980px){
       .hero{grid-template-columns:1fr; padding-top:110px;min-height:auto; margin-top:-40px}
@@ -659,9 +728,15 @@
         </ul>
       </nav>
 
-      <button class="hamburger" aria-label="Abrir menu" id="btnHamb">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button class="hamburger" aria-label="Abrir menu" id="btnHamb">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </button>
+        </button>
+      </div>
     </div>
 
     <div class="mobile-menu" id="mobileMenu" style="display:none;">
@@ -675,7 +750,7 @@
   </header>
 
   <main id="home" tabindex="-1">
-    <section class="splash reveal" aria-label="Abertura">
+    <section class="splash" aria-label="Abertura">
       <div class="splash-inner">
         <h1>Fintria</h1>
         <p>Além dos números</p>
@@ -684,7 +759,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
     </section>
-    <section class="hero container reveal" aria-label="Apresentação principal">
+    <section class="hero container" aria-label="Apresentação principal">
       <div class="hero-left">
         <span class="pill">BPO Financeiro • Planejamento • Relatórios</span>
         <h2>Clareza financeira para decisões que geram crescimento.</h2>
@@ -695,21 +770,21 @@
         </div>
         <div class="stats">
           <div class="stat">
-            <h3>10+</h3>
-            <p>Clientes ativos</p>
+            <h3><span class="counter" data-to="25" data-suffix="+">0</span></h3>
+            <p>Empresas atendidas</p>
           </div>
           <div class="stat">
-            <h3>R$1.3k</h3>
-            <p>Ticket médio</p>
+            <h3><span class="counter" data-to="95" data-suffix="%">0</span></h3>
+            <p>Satisfação dos clientes</p>
           </div>
           <div class="stat">
-            <h3>7 meses</h3>
-            <p>Breakeven</p>
+            <h3><span class="counter" data-to="99" data-suffix="%">0</span></h3>
+            <p>Precisão nos lançamentos</p>
           </div>
         </div>
       </div>
 
-      <div class="hero-image reveal">
+      <div class="hero-image">
         <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=1000&fit=crop" alt="Análise financeira com gráficos" width="800" height="1000">
         <div class="hero-image-overlay">
           <h3>Visão estratégica dos números</h3>
@@ -753,7 +828,7 @@
     </section>
 
     <!-- Integrações / Compliance -->
-    <section class="alt reveal" aria-label="Integrações e Compliance">
+    <!-- <section class="alt reveal" aria-label="Integrações e Compliance">
       <div class="container">
         <div class="integrations">
           <span class="badge">LGPD & Segurança</span>
@@ -764,7 +839,7 @@
           <img class="logo" src="https://dummyimage.com/90x28/0b0b0c/ffffff&text=NF-e" alt="NF-e" loading="lazy" width="90" height="28"/>
         </div>
       </div>
-    </section>
+    </section> -->
 
 
     <section id="about" class="alt" aria-label="Sobre a Fintria">
@@ -838,7 +913,7 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
             </div>
             <h4>Contas a Pagar e Receber</h4>
-            <p>Emissão de cobranças, conciliações e gestão de pagamentos com controle rigoroso de prazos e fluxos.</p>
+            <p>Lançamentos, conciliações e gestão de pagamentos com controle rigoroso de prazos e fluxos.</p>
           </article>
 
           <article class="service" role="listitem">
@@ -959,7 +1034,7 @@
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Controle de Contas a Pagar</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Controle de Contas a Receber</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Conciliação Bancária (Até 3 Contas)</li>
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Relatório de Fluxo de Caixa (Projetado Anual)</li>
+              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Relatório de Fluxo de Caixa</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Gestão de Documentos</li>
 
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Emissão de Nota Fiscal</li>
@@ -1008,38 +1083,38 @@
       </div>
     </section>
 
-    <section id="testimonials" class="alt" aria-label="Depoimentos">
+    <section id="testimonials" class="panel" aria-label="Depoimentos">
       <div class="container reveal">
         <h3 style="color:#fff;margin-top:0;font-size:32px">Depoimentos</h3>
-        <p class="muted" style="font-size:16px">O feedback dos primeiros clientes é essencial — espaço para colocar citações reais no futuro.</p>
+        <p class="muted" style="font-size:16px">O que nossos clientes dizem sobre nossos serviços:</p>
 
         <div class="testimonials" role="list">
           <div class="test-list">
             <div class="test-item">
               <p>"A Fintria trouxe organização para nosso caixa; hoje fechamos o mês mais confiantes."</p>
-              <h5>— Cliente (restaurante local)</h5>
+              <h5>— Cliente</h5>
             </div>
             <div class="test-item">
               <p>"Relatórios objetivos, entregues no prazo e que de fato nos ajudam nas decisões."</p>
-              <h5>— Cliente (lojista)</h5>
+              <h5>— Cliente</h5>
             </div>
             <div class="test-item">
               <p>"Processos claros e comunicação eficiente. Recomendo para qualquer empresa que busca estruturar o financeiro."</p>
-              <h5>— Cliente (serviços)</h5>
+              <h5>— Cliente</h5>
             </div>
           </div>
 
           <aside class="card" style="padding:28px">
             <div style="font-weight:700;color:#fff;font-size:18px;margin-bottom:12px">Resultados reais</div>
-            <div class="muted" style="margin-bottom:16px">Redução de retrabalho e clareza para a diretoria. Coloque aqui métricas quando disponíveis.</div>
+            <div class="muted" style="margin-bottom:16px">Redução de retrabalho e clareza para a diretoria.</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
               <div style="padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)">
-                <div style="font-size:24px;font-weight:800;color:#fff">98%</div>
+                <div style="font-size:24px;font-weight:800;color:#fff"><span class="counter" data-to="99" data-suffix="%">0</span></div>
                 <div class="small">Taxa de precisão</div>
               </div>
               <div style="padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)">
-                <div style="font-size:24px;font-weight:800;color:#fff">24h</div>
-                <div class="small">Tempo de resposta</div>
+                <div style="font-size:24px;font-weight:800;color:#fff"><span class="counter" data-to="95" data-suffix="%">0</span></div>
+                <div class="small">Clientes Satisfeitos</div>
               </div>
             </div>
           </aside>
@@ -1066,7 +1141,7 @@
           </div>
           <div class="faq-item">
             <div class="faq-q"><span>Qual é o prazo para ver resultados?</span><span>+</span></div>
-            <div class="faq-a">Em 30 dias já observamos maior previsibilidade e redução de retrabalho; em 60–90 dias consolidamos indicadores e projeções.</div>
+            <div class="faq-a">Em 60 dias já observamos maior previsibilidade e redução de retrabalho; em 90 dias consolidamos indicadores e projeções.</div>
           </div>
           <div class="faq-item">
             <div class="faq-q"><span>Como funcionam os relatórios?</span><span>+</span></div>
@@ -1083,62 +1158,42 @@
     <section id="contact" aria-label="Contato">
       <div class="container reveal">
         <h3 style="color:#fff;margin-top:0;font-size:32px">Fale conosco</h3>
-        <p class="muted" style="font-size:16px">Preencha o formulário e retornaremos em até 2 dias úteis. Se preferir, use o WhatsApp.</p>
+        <div class="card" style="padding:32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.06)">
+          <div class="small" style="color:var(--muted)">Iremos fazer um rápido diagnóstico da sua realidade e te encaixaremos no melhor plano!</div>
+          <div class="small" style="color:var(--muted)">Atendimento rápido no WhatsApp</div>
+          <a class="btn primary" href="https://wa.me/5531999999999?text=Ol%C3%A1%20Fintria!%20Quero%20falar%20com%20um%20especialista." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:16px 26px;font-size:16px;border-radius:12px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M20.5 3.5A11.8 11.8 0 0012 1.2 10.8 10.8 0 001.2 12c0 1.9.5 3.7 1.4 5.3L1 23l5.9-1.5A10.7 10.7 0 0012 22.8 10.8 10.8 0 0022.8 12c0-3.1-1.4-5.9-3.9-8.5z" stroke-linecap="round"/><path d="M16.6 13.9c-.2.6-1.3 1.2-1.8 1.2-.5 0-1 0-2-.4-1.2-.5-2.3-1.7-2.7-2.1-.4-.4-.9-1.2-1.1-1.8-.3-.6 0-1 .2-1.3.2-.3.5-.4.7-.4h.4c.2 0 .3 0 .4.3l.6 1.5c.1.2 0 .3 0 .4l-.2.3c-.1.1-.2.2-.1.3.1.2.4.7.9 1.1.6.6 1.1.8 1.3.9.1.1.2.1.3 0l.5-.6c.1-.1.2-.1.4 0l1.5.6c.2 0 .3.1.3.2z"/></svg>
+            Falar no WhatsApp
+          </a>
+          <div class="small" style="color:var(--muted)">Resposta em minutos, horário comercial</div>
+        </div>
+      </div>
+    </section>
 
-        <div class="contact-grid">
-          <form id="contactForm" class="card" onsubmit="return false;" aria-label="Formulário de contato">
-            <div style="display:flex;gap:12px;flex-wrap:wrap">
-              <div style="flex:1;min-width:180px">
-                <label for="nome">Nome</label>
-                <input id="nome" name="nome" type="text" required placeholder="Seu nome completo">
-              </div>
-              <div style="flex:1;min-width:180px">
-                <label for="empresa">Empresa</label>
-                <input id="empresa" name="empresa" type="text" placeholder="Nome da empresa (opcional)">
-              </div>
-            </div>
+    <!-- Localização / Mapa -->
+    <section aria-label="Localização" class="alt">
+      <div class="container reveal">
+        <h3 style="color:#fff;margin-top:0;font-size:32px">Onde estamos</h3>
+        <p class="muted" style="font-size:16px;margin-bottom:16px">Rua Osório Colares, Nº 238 • Araçuaí, MG</p>
+        <div class="card" style="padding:0;border:none;background:transparent">
+          <div style="position:relative; border-radius:12px; overflow:hidden; height:0; padding-bottom:56.25%; box-shadow: 0 15px 50px rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.04)">
+            <iframe
+              title="Mapa - Fintria"
+              src="https://www.google.com/maps?q=Rua%20Os%C3%B3rio%20Colares%2C%20238%2C%20Ara%C3%A7ua%C3%AD%2C%20MG&output=embed"
+              style="position:absolute; inset:0; width:100%; height:100%; border:0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div style="margin-top:16px">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" required placeholder="seu@exemplo.com">
-            </div>
-
-            <div style="margin-top:16px">
-              <label for="mensagem">Mensagem</label>
-              <textarea id="mensagem" name="mensagem" placeholder="Conte resumidamente sua necessidade" required></textarea>
-            </div>
-
-            <div style="display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap">
-              <button class="btn primary" id="sendBtn">Enviar mensagem</button>
-              <div class="form-note">Ou envie um email para <a href="mailto:contato@fintria.com.br" style="color:#fff;text-decoration:underline">contato@fintria.com.br</a></div>
-            </div>
-
-            <div id="formFeedback" role="status" aria-live="polite" style="margin-top:16px;padding:12px;border-radius:8px;display:none"></div>
-          </form>
-
-          <aside class="card" style="padding:28px">
-            <div style="font-weight:700;color:#fff;font-size:18px;margin-bottom:16px">Informações de contato</div>
-            
-            <div style="margin-bottom:20px">
-              <div class="small" style="margin-bottom:4px">Endereço</div>
-              <div class="muted">Rua Exemplo, 123 — Sala 4<br/>Belo Horizonte, MG</div>
-            </div>
-
-            <div style="margin-bottom:20px">
-              <div class="small" style="margin-bottom:4px">WhatsApp</div>
-              <div style="font-weight:600;color:#fff;font-size:16px">+55 (31) 9 9999-9999</div>
-            </div>
-
-            <div style="margin-bottom:20px">
-              <div class="small" style="margin-bottom:4px">Email</div>
-              <div style="font-weight:600;color:#fff">contato@fintria.com.br</div>
-            </div>
-
-            <div>
-              <div class="small" style="margin-bottom:4px">Horário de atendimento</div>
-              <div class="muted">Segunda a Sexta<br/>9h às 18h</div>
-            </div>
-          </aside>
+    <!-- Encerramento / Frase de impacto -->
+    <section aria-label="Frase de encerramento">
+      <div class="container reveal" style="text-align:center">
+        <div class="card" style="padding:36px;border-radius:14px;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.06);box-shadow: 0 15px 50px rgba(0,0,0,0.35)">
+          <h2 style="margin:0;color:#fff;font-size:34px;line-height:1.25">Com a nossa parceria, faremos você enxergar...<br/>Além dos Números</h2>
         </div>
       </div>
     </section>
@@ -1154,7 +1209,7 @@
           <div class="small">Finanças Inteligentes</div>
         </div>
       </div>
-
+      <div class="small" style="text-align:center">Rua Osório Colares, Nº 238 • Araçuaí, MG</div>
       <div class="small">© <span id="year"></span> Fintria. Todos os direitos reservados.</div>
     </div>
   </footer>
@@ -1173,6 +1228,37 @@
     mobileMenu.addEventListener('click', (e)=>{
       if(e.target.tagName === 'A') mobileMenu.style.display = 'none';
     });
+
+    // Theme: load, apply and toggle
+    (function initTheme(){
+      const root = document.documentElement;
+      const saved = localStorage.getItem('theme');
+      const initial = saved || 'dark'; // padrão: modo escuro (sem detectar preferência do sistema)
+      if(initial === 'light') root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme');
+
+      const toggleBtn = document.getElementById('themeToggle');
+      const iconSun = document.getElementById('iconSun');
+      const iconMoon = document.getElementById('iconMoon');
+      const updateIcons = () => {
+        const light = root.getAttribute('data-theme') === 'light';
+        iconSun.style.display = light ? 'none' : 'block';
+        iconMoon.style.display = light ? 'block' : 'none';
+      };
+      updateIcons();
+      if(toggleBtn){
+        toggleBtn.addEventListener('click', ()=>{
+          const isLight = root.getAttribute('data-theme') === 'light';
+          if(isLight){
+            root.removeAttribute('data-theme');
+            localStorage.setItem('theme','dark');
+          } else {
+            root.setAttribute('data-theme','light');
+            localStorage.setItem('theme','light');
+          }
+          updateIcons();
+        });
+      }
+    })();
 
     // Parallax effect para imagens
     window.addEventListener('scroll', () => {
@@ -1205,43 +1291,7 @@
       });
     });
 
-    // Form handling
-    const form = document.getElementById('contactForm');
-    const sendBtn = document.getElementById('sendBtn');
-    const feedback = document.getElementById('formFeedback');
-
-    sendBtn.addEventListener('click', (e)=>{
-      e.preventDefault();
-      feedback.style.display = 'none';
-      feedback.textContent = '';
-      
-      const name = document.getElementById('nome').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const msg = document.getElementById('mensagem').value.trim();
-      
-      if(!name || !email || !msg){
-        feedback.style.display = 'block';
-        feedback.style.background = 'rgba(255,100,100,0.1)';
-        feedback.style.border = '1px solid rgba(255,100,100,0.2)';
-        feedback.style.color = '#ffb4b4';
-        feedback.textContent = 'Por favor, preencha todos os campos obrigatórios.';
-        return;
-      }
-      
-      sendBtn.disabled = true;
-      sendBtn.textContent = 'Enviando...';
-      
-      setTimeout(()=>{
-        sendBtn.disabled = false;
-        sendBtn.textContent = 'Enviar mensagem';
-        feedback.style.display = 'block';
-        feedback.style.background = 'rgba(100,255,150,0.1)';
-        feedback.style.border = '1px solid rgba(100,255,150,0.2)';
-        feedback.style.color = '#9be7c7';
-        feedback.textContent = '✓ Mensagem enviada com sucesso! Retornaremos em breve.';
-        form.reset();
-      }, 1200);
-    });
+    // (Contato via WhatsApp) — formulário removido
 
     // Reveal on scroll
     function reveal() {
@@ -1314,6 +1364,39 @@
         document.getElementById('home').focus(); 
       }
     });
+
+    // Animated counters when visible
+    (function initCounters(){
+      const counters = document.querySelectorAll('.counter');
+      if(!('IntersectionObserver' in window) || counters.length === 0){ return; }
+
+      const animate = (el)=>{
+        const target = parseInt(el.getAttribute('data-to') || '0', 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = parseInt(el.getAttribute('data-duration') || '1200', 10);
+        const startTime = performance.now();
+
+        const step = (now)=>{
+          const progress = Math.min(1, (now - startTime) / duration);
+          const current = Math.floor(progress * target);
+          el.textContent = String(current) + suffix;
+          if(progress < 1){ requestAnimationFrame(step); } else { el.textContent = String(target) + suffix; }
+        };
+        requestAnimationFrame(step);
+      };
+
+      const once = new WeakSet();
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting && !once.has(entry.target)){
+            once.add(entry.target);
+            animate(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+
+      counters.forEach(c=> io.observe(c));
+    })();
   </script>
   
   <a class="whatsapp-float" href="https://wa.me/5531999999999?text=Ol%C3%A1%20Fintria!%20Gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20do%20BPO%20financeiro." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
