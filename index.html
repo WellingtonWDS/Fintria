@@ -163,7 +163,13 @@
 
     /* Plans */
     .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
-    .plan{border:1px solid rgba(255,255,255,0.05);border-radius:14px;padding:22px;background:rgba(255,255,255,0.02)}
+    .plan{
+      border:1px solid rgba(255,255,255,0.05);
+      border-radius:14px;
+      padding:22px;
+      background:rgba(255,255,255,0.02);
+      position:relative;
+    }
     .plan h4{margin:0 0 8px 0;color:#fff}
     .plan .note{font-size:12px;color:var(--muted);margin-bottom:10px}
     .plan .plan-features{margin:12px 0 0 0;padding:0;list-style:none}
@@ -174,8 +180,29 @@
     /* Melhor legibilidade dos itens tachados no plano Prata apenas no modo claro */
     [data-theme="light"] .plan.featured .plan-features li.unavailable{ color:var(--text-secondary); opacity:0.95; }
     .plan .btn{width:100%;margin-top:16px}
-    .plan.featured{background:rgba(8,30,63,0.3);border-color:rgba(255,255,255,0.12)}
-    [data-theme="light"] .plan.featured{background:rgba(10,126,164,0.08);border-color:rgba(8,30,63,0.2)}
+    .plan.featured{
+      background:rgba(8,30,63,0.3);
+      border-color:rgba(255,255,255,0.12);
+    }
+    .plan.featured::before{
+      content:"Plano recomendado";
+      position:absolute;
+      top:14px;
+      right:16px;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:600;
+      letter-spacing:0.06em;
+      text-transform:uppercase;
+      background:linear-gradient(135deg,var(--accent),var(--secondary));
+      color:#ffffff;
+      box-shadow:0 4px 14px rgba(0,0,0,0.4);
+    }
+    [data-theme="light"] .plan.featured{
+      background:rgba(10,126,164,0.08);
+      border-color:rgba(8,30,63,0.2);
+    }
 
     /* FAQ */
     .faq{max-width:var(--maxwidth);margin:0 auto;margin-top:24px}
@@ -1078,77 +1105,70 @@
         <h3 style="color:#fff;margin-top:0;font-size:32px">Planos</h3>
         <p class="muted" style="font-size:16px">Esses são todos os serviços que ofertamos. Cada plano indica o que está incluído.</p>
         <div class="plans" role="list">
-          <!-- Bronze -->
+          <!-- Essencial -->
           <div class="plan" role="listitem">
-            <h4>Bronze</h4>
+            <h4>Essencial</h4>
             <div class="note">Fundamentos operacionais</div>
             <ul class="plan-features">
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Controle de Contas a Pagar</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Controle de Contas a Receber</li>
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Conciliação Bancária (Até 1 Contas)</li>
+              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Conciliação Bancária (1 conta)</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Relatório de Fluxo de Caixa</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Gestão de Documentos</li>
 
-              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Emissão de Nota Fiscal</li>
+              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Emissão de Nota Fiscal de Serviço</li>
               <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Emissão de Boleto Bancário</li>
-              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Agendamento Bancário</li>
               <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Relatório de Inadimplência</li>
-
-              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Conciliação de Cartões de crédito</li>
               <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>DRE Gerencial</li>
-              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Reunião de Resultados</li>
+              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Agendamento Bancário</li>
+              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Reunião de Resultados - Mensal</li>
               <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Indicadores Financeiros</li>
-              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Planejamento Financeiro</li>
             </ul>
             <button class="btn ghost" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Solicitar proposta</button>
           </div>
 
-          <!-- Prata -->
+          <!-- Estratégico -->
           <div class="plan featured" role="listitem">
-            <h4>Prata</h4>
+            <h4>Estratégico</h4>
             <div class="note">Operação ampliada</div>
             <ul class="plan-features">
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Controle de Contas a Pagar</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Controle de Contas a Receber</li>
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Conciliação Bancária (Até 3 Contas)</li>
+              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Conciliação Bancária (1 conta)</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Relatório de Fluxo de Caixa</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Gestão de Documentos</li>
 
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Emissão de Nota Fiscal</li>
+              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Emissão de Nota Fiscal de Serviço</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Emissão de Boleto Bancário</li>
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Agendamento Bancário</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Relatório de Inadimplência</li>
 
-              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Conciliação de Cartões de crédito</li>
               <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>DRE Gerencial</li>
-              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Reunião de Resultados</li>
+              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Agendamento Bancário</li>
+              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Reunião de Resultados - Mensal</li>
               <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Indicadores Financeiros</li>
-              <li class="unavailable"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#caa" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Planejamento Financeiro</li>
             </ul>
             <button class="btn primary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Falar com especialista</button>
           </div>
 
-          <!-- Ouro -->
+          <!-- Executivo -->
           <div class="plan" role="listitem">
-            <h4>Ouro</h4>
+            <h4>Executivo</h4>
             <div class="note">Operação completa + gestão</div>
             <ul class="plan-features">
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Controle de Contas a Pagar</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Controle de Contas a Receber</li>
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Conciliação Bancária (Até 3 Contas)</li>
+              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Conciliação Bancária (até 3 Contas)</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Relatório de Fluxo de Caixa</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Gestão de Documentos</li>
 
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Emissão de Nota Fiscal</li>
+              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Emissão de Nota Fiscal de Serviço</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Emissão de Boleto Bancário</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Agendamento Bancário</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Relatório de Inadimplência</li>
 
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Conciliação de Cartões de crédito</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>DRE Gerencial</li>
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Reunião de Resultados</li>
+              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Reunião de Resultados - Mensal</li>
               <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Indicadores Financeiros</li>
-              <li class="available"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#9be7c7" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Planejamento Financeiro</li>
             </ul>
             <button class="btn ghost" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Agendar diagnóstico</button>
           </div>
@@ -1280,16 +1300,18 @@
     <section aria-label="Localização" class="alt">
       <div class="container reveal">
         <h3 style="color:#fff;margin-top:0;font-size:32px">Onde estamos</h3>
-        <p class="muted" style="font-size:16px;margin-bottom:16px">Rua Osório Colares, Nº 238 • Araçuaí, MG</p>
+        <p class="muted" style="font-size:16px;margin-bottom:16px">Rua Frei Rogato, Nº 194, Sala A, Centro, Araçuaí - MG • CEP: 39600-001</p>
         <div class="card" style="padding:0;border:none;background:transparent">
           <div style="position:relative; border-radius:12px; overflow:hidden; height:0; padding-bottom:56.25%; box-shadow: 0 15px 50px rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.04)">
             <iframe
               title="Mapa - Fintria"
-              src="https://www.google.com/maps?q=Rua%20Os%C3%B3rio%20Colares%2C%20238%2C%20Ara%C3%A7ua%C3%AD%2C%20MG&output=embed"
+              src="https://maps.google.com/maps?q=-16.849405, -42.066442&z=17&hl=pt-BR&output=embed"
               style="position:absolute; inset:0; width:100%; height:100%; border:0"
               allowfullscreen=""
               loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"></iframe>
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
           </div>
         </div>
       </div>
