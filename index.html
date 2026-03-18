@@ -7,70 +7,59 @@
   <meta name="description" content="Fintria - BPO financeiro. Organização, clareza e estratégia para a saúde financeira da sua empresa." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      /* Tema Escuro - Cores principais */
-      --primary:#00BCD4;
-      --secondary:#0A7EA4;
-      --accent:#4DD0E1;
-      
-      /* Backgrounds */
-      --bg:#0B1929;
-      --panel:#132338;
-      --panel-alt:#1A3A5C;
-      
-      /* Textos */
-      --text-primary:#FFFFFF;
-      --text-secondary:#E2E8F0;
-      --text-tertiary:#94A3B8;
-      
-      /* Status */
-      --success:#34D399;
-      --error:#F87171;
-      --warning:#FBBF24;
-      
-      /* Variáveis de compatibilidade */
-      --silver:var(--text-secondary);
-      --muted:var(--text-tertiary);
-      --emerald:var(--success);
-      
-      /* Utilitários */
+    :root {
+      --primary: #215dc1;
+      --secondary: #081E3F;
+      --accent: #4a7fd4;
+
+      --bg: #060f1e;
+      --panel: #0a1628;
+      --panel-alt: #0f2040;
+
+      --text-primary: #FFFFFF;
+      --text-secondary: #E2E8F0;
+      --text-tertiary: #8A9BB0;
+
+      --success: #34D399;
+      --error: #F87171;
+      --warning: #FBBF24;
+
+      --silver: var(--text-secondary);
+      --muted: var(--text-tertiary);
+      --emerald: var(--success);
+
       --glass: rgba(255,255,255,0.03);
-      --radius:10px;
-      --maxwidth:1100px;
+      --radius: 10px;
+      --maxwidth: 1100px;
       --smooth: 300ms;
       --shadow: 0 6px 20px rgba(3,7,18,0.6);
     }
     /* Light theme overrides */
-    [data-theme="light"]{
-      /* Tema Claro - Cores principais */
-      --primary:#081E3F;
-      --secondary:#0A7EA4;
-      --accent:#00BCD4;
-      
-      /* Backgrounds */
-      --bg:#FFFFFF;
-      --panel:#F5F9FC;
-      --panel-alt:#E8F2F7;
-      
-      /* Textos */
-      --text-primary:#081E3F;
-      --text-secondary:#1A3A5C;
-      --text-tertiary:#64748B;
-      
-      /* Status */
-      --success:#10B981;
-      --error:#EF4444;
-      --warning:#F59E0B;
-      
-      /* Variáveis de compatibilidade */
-      --silver:var(--text-primary);
-      --muted:var(--text-tertiary);
-      --emerald:var(--success);
-      
-      /* Utilitários */
+    [data-theme="light"] {
+      --primary: #081E3F;
+      --secondary: #215dc1;
+      --accent: #4a7fd4;
+
+      --bg: #FFFFFF;
+      --panel: #f4f7fc;
+      --panel-alt: #dce6f5;
+
+      --text-primary: #081E3F;
+      --text-secondary: #0f2d5a;
+      --text-tertiary: #6b83a6;
+
+      --success: #10B981;
+      --error: #EF4444;
+      --warning: #F59E0B;
+
+      --silver: var(--text-primary);
+      --muted: var(--text-tertiary);
+      --emerald: var(--success);
+
       --glass: rgba(0,0,0,0.06);
       --shadow: 0 6px 20px rgba(0,0,0,0.18);
     }
+
     html {
       scroll-behavior: smooth;
     }
@@ -401,6 +390,14 @@
       transition: all var(--smooth) ease;
     }
     nav li a:hover{background:var(--glass); color:white; transform:translateY(-1px)}
+
+    nav li a[href*="materiais"] {
+      color: var(--accent);
+    }
+    nav li a[href*="materiais"]:hover {
+      background: rgba(33,93,193,0.12);
+      color: white;
+    }
 
     /* Mobile menu */
     .hamburger{display:none;width:42px;height:42px;background:transparent;border-radius:8px;border:1px solid rgba(255,255,255,0.03);display:grid;place-items:center;cursor:pointer}
@@ -854,6 +851,13 @@
           <li><a href="#pricing">Planos</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contato</a></li>
+          <li><a href="https://materiais.fintria.com.br" target="_blank">Materiais</a></li>
+          <li>
+            <a href="./area-interna.html" style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:linear-gradient(90deg,#081E3F,#215dc1);border-radius:8px;color:white;font-size:14px;font-weight:600;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Área Interna
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -875,6 +879,11 @@
       <a href="#pricing">Planos</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contato</a>
+      <a href="https://materiais.fintria.com.br" target="_blank">Materiais</a>
+      <a href="/area-interna" style="margin-top:6px;background:linear-gradient(90deg,#081E3F,#215dc1);color:white;border-radius:8px;font-weight:600;display:flex;align-items:center;gap:6px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Área Interna
+      </a>
     </div>
   </header>
 

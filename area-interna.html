@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área Interna — Fintria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #081E3F;
+    --primary-mid: #0f2d5a;
+    --secondary: #215dc1;
+    --secondary-light: #4a7fd4;
+    --white: #ffffff;
+    --off-white: #f4f7fc;
+    --border: #dce6f5;
+    --text-muted: #6b83a6;
+    --text-body: #2c3e55;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--primary);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(33,93,193,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(33,93,193,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-glow {
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(33,93,193,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LOGIN SCREEN ── */
+  #login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--primary);
+  }
+
+  .login-box {
+    background: rgba(15, 45, 90, 0.6);
+    border: 1px solid rgba(33,93,193,0.3);
+    border-radius: 12px;
+    padding: 48px 44px;
+    width: 100%;
+    max-width: 400px;
+    backdrop-filter: blur(20px);
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-logo {
+    width: 50%;
+    max-width: 180px;
+    margin: 0 auto 32px;
+    display: block;
+  }
+
+  .login-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .login-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .login-field {
+    margin-bottom: 16px;
+  }
+
+  .login-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .login-input-wrap {
+    position: relative;
+  }
+
+  .login-field input {
+    width: 100%;
+    background: rgba(8,30,63,0.6);
+    border: 1.5px solid rgba(33,93,193,0.25);
+    border-radius: 8px;
+    padding: 13px 44px 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s ease;
+    letter-spacing: 2px;
+  }
+
+  .login-field input:focus {
+    border-color: var(--secondary);
+  }
+
+  .toggle-pass {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+  }
+
+  .toggle-pass:hover { color: var(--white); }
+
+  .login-error {
+    font-size: 12.5px;
+    color: #f87171;
+    text-align: center;
+    margin-bottom: 12px;
+    min-height: 18px;
+    transition: opacity 0.2s;
+  }
+
+  .login-btn {
+    width: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--secondary-light));
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .login-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(33,93,193,0.4);
+  }
+
+  .login-btn:active { transform: translateY(0); }
+
+  /* ── MAIN APP ── */
+  #app {
+    display: none;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  #app.visible { display: flex; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(8,30,63,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(33,93,193,0.2);
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo { width: 40%; max-width: 160px; display: block; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .nav-user-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 6px rgba(52,211,153,0.5);
+  }
+
+  .nav-back {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .nav-back:hover { color: var(--white); }
+
+  .logout-btn {
+    background: rgba(248,113,113,0.1);
+    border: 1px solid rgba(248,113,113,0.2);
+    border-radius: 6px;
+    color: #f87171;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .logout-btn:hover {
+    background: rgba(248,113,113,0.2);
+    border-color: rgba(248,113,113,0.4);
+  }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+    width: 100%;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    margin-bottom: 48px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .page-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--secondary-light);
+    margin-bottom: 10px;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .page-title em {
+    font-style: italic;
+    color: var(--secondary-light);
+  }
+
+  .page-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    margin-top: 48px;
+  }
+
+  .section-divider:first-of-type { margin-top: 0; }
+
+  .divider-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--secondary-light);
+    white-space: nowrap;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(33,93,193,0.25);
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .system-card {
+    background: rgba(15,45,90,0.5);
+    border: 1px solid rgba(33,93,193,0.2);
+    border-radius: 10px;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    animation: fadeUp 0.5s ease both;
+    cursor: pointer;
+  }
+
+  .system-card:nth-child(1) { animation-delay: 0.05s; }
+  .system-card:nth-child(2) { animation-delay: 0.10s; }
+  .system-card:nth-child(3) { animation-delay: 0.15s; }
+  .system-card:nth-child(4) { animation-delay: 0.20s; }
+  .system-card:nth-child(5) { animation-delay: 0.25s; }
+  .system-card:nth-child(6) { animation-delay: 0.30s; }
+
+  .system-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(33,93,193,0.5);
+    box-shadow: 0 12px 32px rgba(8,30,63,0.5);
+  }
+
+  .card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .card-info { flex: 1; }
+
+  .card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .card-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid rgba(33,93,193,0.15);
+  }
+
+  .card-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: rgba(33,93,193,0.15);
+    color: var(--secondary-light);
+  }
+
+  .card-arrow {
+    font-size: 15px;
+    color: var(--secondary-light);
+    transition: transform 0.2s ease;
+  }
+
+  .system-card:hover .card-arrow { transform: translateX(4px); }
+
+  /* Cores dos ícones por sistema */
+  .icon-contaazul { background: rgba(33,93,193,0.2); }
+  .icon-drive     { background: rgba(66,133,244,0.15); }
+  .icon-agenda    { background: rgba(52,211,153,0.12); }
+  .icon-gmail     { background: rgba(234,67,53,0.15); }
+  .icon-default   { background: rgba(255,255,255,0.05); }
+
+  /* ── MATERIAIS CARD (destaque) ── */
+  .materiais-card {
+    background: linear-gradient(135deg, rgba(33,93,193,0.25), rgba(8,30,63,0.4));
+    border-color: rgba(33,93,193,0.4);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(6,15,30,0.8);
+    border-top: 1px solid rgba(33,93,193,0.15);
+    padding: 24px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-logo { width: 40%; max-width: 140px; }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav { padding: 0 20px; }
+    main { padding: 40px 20px 60px; }
+    .page-title { font-size: 28px; }
+    footer { padding: 20px; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<!-- ── LOGIN ── -->
+<div id="login-screen">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="login-box">
+    <img src="./img/logo-slogan-white.png" alt="Fintria" class="login-logo">
+    <div class="login-title">Área Interna</div>
+    <p class="login-sub">Acesso restrito à equipe Fintria.<br>Digite a senha para continuar.</p>
+    <div class="login-field">
+      <label for="senha-input">Senha de acesso</label>
+      <div class="login-input-wrap">
+        <input type="password" id="senha-input" placeholder="••••••••" autocomplete="current-password">
+        <button class="toggle-pass" onclick="toggleSenha()" tabindex="-1" type="button" aria-label="Mostrar senha">
+          <svg id="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="login-error" id="login-error"></div>
+    <button class="login-btn" onclick="fazerLogin()">Entrar →</button>
+  </div>
+</div>
+
+<!-- ── APP ── -->
+<div id="app">
+
+  <!-- NAVBAR -->
+  <nav>
+    <img src="./img/logo-slogan-white.png" alt="Fintria" class="nav-logo">
+    <div class="nav-right">
+      <div class="nav-user">
+        <div class="nav-user-dot"></div>
+        Equipe Fintria
+      </div>
+      <a href="/" class="nav-back">← Site</a>
+      <button class="logout-btn" onclick="fazerLogout()">Sair</button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <div class="page-header">
+      <div class="page-eyebrow">Acesso restrito · Equipe Fintria</div>
+      <h1 class="page-title">Central de <em>Ferramentas</em></h1>
+      <p class="page-sub">Atalhos rápidos para os sistemas utilizados no dia a dia da Fintria.</p>
+    </div>
+
+    <!-- SISTEMAS PRINCIPAIS -->
+    <div class="section-divider">
+      <span class="divider-label">Sistemas principais</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- CONTA AZUL -->
+      <a href="SEU_LINK_AQUI" target="_blank" class="system-card">
+        <div class="card-icon icon-contaazul">💙</div>
+        <div class="card-info">
+          <div class="card-name">Conta Azul</div>
+          <div class="card-desc">Gestão financeira, emissão de notas, contas a pagar e receber dos clientes.</div>
+        </div>
+        <div class="card-footer-row">
+          <span class="card-tag">Financeiro</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </a>
+
+      <!-- GOOGLE DRIVE -->
+      <a href="SEU_LINK_AQUI" target="_blank" class="system-card">
+        <div class="card-icon icon-drive">📁</div>
+        <div class="card-info">
+          <div class="card-name">Google Drive</div>
+          <div class="card-desc">Repositório de documentos, planilhas, contratos e arquivos dos clientes.</div>
+        </div>
+        <div class="card-footer-row">
+          <span class="card-tag">Documentos</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </a>
+
+      <!-- GOOGLE AGENDA -->
+      <a href="SEU_LINK_AQUI" target="_blank" class="system-card">
+        <div class="card-icon icon-agenda">📅</div>
+        <div class="card-info">
+          <div class="card-name">Google Agenda</div>
+          <div class="card-desc">Calendário da equipe, reuniões com clientes e prazos operacionais.</div>
+        </div>
+        <div class="card-footer-row">
+          <span class="card-tag">Agenda</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </a>
+
+      <!-- GMAIL -->
+      <a href="SEU_LINK_AQUI" target="_blank" class="system-card">
+        <div class="card-icon icon-gmail">✉️</div>
+        <div class="card-info">
+          <div class="card-name">Gmail</div>
+          <div class="card-desc">Caixa de entrada corporativa da Fintria para comunicação com clientes.</div>
+        </div>
+        <div class="card-footer-row">
+          <span class="card-tag">E-mail</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- MATERIAIS -->
+    <div class="section-divider">
+      <span class="divider-label">Conteúdo educacional</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="cards-grid">
+
+      <a href="https://materiais.fintria.com.br" target="_blank" class="system-card materiais-card">
+        <div class="card-icon icon-default">📚</div>
+        <div class="card-info">
+          <div class="card-name">Central de Materiais</div>
+          <div class="card-desc">Página pública com os materiais educacionais dos cursos da Fintria — checklists, infográficos e planilhas.</div>
+        </div>
+        <div class="card-footer-row">
+          <span class="card-tag">Materiais</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </a>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <img src="./img/logo-slogan-white.png" alt="Fintria" class="footer-logo">
+      <span class="footer-note">Área restrita · Fintria BPO Financeiro</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const SENHA = '321*abc';
+  const SESSION_KEY = 'fintria_auth';
+
+  // Verifica se já está autenticado
+  if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').classList.add('visible');
+  }
+
+  function fazerLogin() {
+    const input = document.getElementById('senha-input').value;
+    const erro = document.getElementById('login-error');
+    if (input === SENHA) {
+      sessionStorage.setItem(SESSION_KEY, 'true');
+      document.getElementById('login-screen').style.opacity = '0';
+      document.getElementById('login-screen').style.transition = 'opacity 0.4s ease';
+      setTimeout(() => {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app').classList.add('visible');
+      }, 400);
+    } else {
+      erro.textContent = 'Senha incorreta. Tente novamente.';
+      document.getElementById('senha-input').value = '';
+      document.getElementById('senha-input').focus();
+      setTimeout(() => { erro.textContent = ''; }, 3000);
+    }
+  }
+
+  function fazerLogout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    document.getElementById('app').classList.remove('visible');
+    document.getElementById('login-screen').style.opacity = '1';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('senha-input').value = '';
+  }
+
+  function toggleSenha() {
+    const input = document.getElementById('senha-input');
+    const icon = document.getElementById('eye-icon');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    } else {
+      input.type = 'password';
+      icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    }
+  }
+
+  // Login ao pressionar Enter
+  document.getElementById('senha-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') fazerLogin();
+  });
+</script>
+
+</body>
+</html>
