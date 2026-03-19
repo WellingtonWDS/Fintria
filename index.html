@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Fintria — Finanças Inteligentes</title>
+  <link rel="icon" type="image/png" href="./img/favicon.ico">
   <meta name="description" content="Fintria - BPO financeiro. Organização, clareza e estratégia para a saúde financeira da sua empresa." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -225,7 +226,7 @@
     /* Splash/Intro Section */
     .splash{
       position:relative;
-      height:88vh;
+      height:75vh;
       min-height:520px;
       overflow:hidden;
       display:grid;
@@ -239,16 +240,15 @@
       content:'';
       position:absolute;
       inset:0;
-      background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&h=900&fit=crop&q=80');
+      background-image:url('./img/logo-bg.png');
       background-size:cover;
       background-position:center;
-      transform:scale(1.02);
+      transform:scale(1.0);
     }
     .splash::after{
       content:'';
       position:absolute;
       inset:0;
-      background: linear-gradient(180deg, rgba(7,16,24,0.55), rgba(7,16,24,0.75));
     }
     .splash-inner{
       position:relative;
@@ -385,8 +385,8 @@
     }
     nav li a{
       color:var(--silver);
-      padding:8px 10px;border-radius:8px;
-      font-size:14px;
+      padding:8px 8px;border-radius:8px;
+      font-size:12px;
       transition: all var(--smooth) ease;
     }
     nav li a:hover{background:var(--glass); color:white; transform:translateY(-1px)}
@@ -751,6 +751,7 @@
       .splash-inner p{font-size:16px}
       .logo img{height:24px}
       .logo-slogan{height:24px !important}
+      .splash{max-width:100vw;max-height: 50vh; min-height: 10vh}
       footer .logo-slogan{height:20px !important}
       .process{grid-template-columns:1fr}
       .services-grid{grid-template-columns:1fr}
@@ -851,7 +852,7 @@
           <li><a href="#pricing">Planos</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contato</a></li>
-          <li><a href="https://materiais.fintria.com.br" target="_blank">Materiais</a></li>
+          <li><a href="https://materiais.fintria.com.br" target="_blank">Materiais Gratuitos</a></li>
           <li>
             <a href="./area-interna.html" style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:linear-gradient(90deg,#081E3F,#215dc1);border-radius:8px;color:white;font-size:14px;font-weight:600;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
@@ -889,10 +890,6 @@
 
   <main id="home" tabindex="-1">
     <section class="splash" aria-label="Abertura">
-      <div class="splash-inner">
-        <img src="img/logo-white.png" alt="Fintria" class="logo-only">
-        <p>ALÉM DOS NÚMEROS</p>
-      </div>
       <div class="scroll-cue" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
