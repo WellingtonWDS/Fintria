@@ -701,6 +701,16 @@
     }
     textarea{min-height:140px;resize:vertical}
     .form-note{font-size:13px;color:var(--muted);margin-top:8px}
+    [data-theme="light"] input, [data-theme="light"] textarea{border-color:rgba(0,0,0,0.15);background:#fff}
+    [data-theme="light"] input:focus, [data-theme="light"] textarea:focus{border-color:var(--secondary)}
+    .contact-form{width:100%;max-width:640px;display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+    .contact-form .full{grid-column:1 / -1}
+    .contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .contact-form .btn{justify-self:start}
+    .contact-form .form-msg{grid-column:1 / -1;font-size:14px;margin:0}
+    .contact-form .form-msg.erro{color:var(--error)}
+    .contact-ok{max-width:640px;padding:24px;border-radius:12px;border:1px solid var(--success);color:var(--silver);font-size:16px}
+    @media (max-width:640px){ .contact-form{grid-template-columns:1fr} }
 
     /* Footer */
     footer{padding:40px 22px;border-top:1px solid rgba(255,255,255,0.04);margin-top:40px}
@@ -854,7 +864,7 @@
           <li><a href="#contact">Contato</a></li>
           <li><a href="https://materiais.fintria.com.br" target="_blank">Materiais Gratuitos</a></li>
           <li>
-            <a href="./area-interna.html" style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:linear-gradient(90deg,#081E3F,#215dc1);border-radius:8px;color:white;font-size:14px;font-weight:600;">
+            <a href="https://admin.fintria.com.br" style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:linear-gradient(90deg,#081E3F,#215dc1);border-radius:8px;color:white;font-size:14px;font-weight:600;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
               Área Interna
             </a>
@@ -881,7 +891,7 @@
       <a href="#faq">FAQ</a>
       <a href="#contact">Contato</a>
       <a href="https://materiais.fintria.com.br" target="_blank">Materiais</a>
-      <a href="/area-interna" style="margin-top:6px;background:linear-gradient(90deg,#081E3F,#215dc1);color:white;border-radius:8px;font-weight:600;display:flex;align-items:center;gap:6px;">
+      <a href="https://admin.fintria.com.br" style="margin-top:6px;background:linear-gradient(90deg,#081E3F,#215dc1);color:white;border-radius:8px;font-weight:600;display:flex;align-items:center;gap:6px;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
         Área Interna
       </a>
@@ -1274,7 +1284,18 @@
         <div class="card" style="padding:32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.06)">
           <div class="small" style="color:var(--muted)">Iremos fazer um rápido diagnóstico da sua realidade e te encaixaremos no melhor plano!</div>
 
-          <iframe aria-label="Formulário Site Fintria" frameborder="0" style="height:500px;width:99%;border:none;" src="https://app.4c.tec.br/foreseeforms/5faa3b40-1294-43ae-a9b0-f0888cc6406d/3ec1d75f-85d1-4151-8e76-378b8e23b4163cfb6580-65b3-4eb4-b20c-b7e52d25a7b2/796fa995dbde337f98b3dc7bd52e2974ffa368db/f9421af3-6c81-4251-a321-5827a6898015"></iframe>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div><label for="cf-empresa">Empresa *</label><input id="cf-empresa" name="empresa" required maxlength="200" autocomplete="organization"></div>
+            <div><label for="cf-nome">Seu nome *</label><input id="cf-nome" name="nome" required maxlength="160" autocomplete="name"></div>
+            <div><label for="cf-email">E-mail *</label><input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+            <div><label for="cf-telefone">WhatsApp ou telefone *</label><input id="cf-telefone" name="telefone" type="tel" required maxlength="20" autocomplete="tel" placeholder="(33) 99999-9999"></div>
+            <div class="full"><label for="cf-segmento">Segmento da empresa</label><input id="cf-segmento" name="segmento" maxlength="120" placeholder="Ex.: comércio, clínica, restaurante"></div>
+            <div class="full"><label for="cf-mensagem">Como podemos ajudar?</label><textarea id="cf-mensagem" name="mensagem" maxlength="4000"></textarea></div>
+            <!-- Armadilha para robôs: pessoas não veem este campo. -->
+            <div class="hp" aria-hidden="true"><label for="cf-website">Site</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <p class="form-msg" id="contactMsg" role="status" hidden></p>
+            <button class="btn primary" type="submit">Quero meu diagnóstico</button>
+          </form>
           <div class="small" style="color:var(--muted)">Atendimento rápido no WhatsApp</div>
           <a class="btn primary" href="https://wa.me/5533988571697?text=Ol%C3%A1%20Fintria!%20Quero%20falar%20com%20um%20especialista." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:16px 26px;font-size:16px;border-radius:12px">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M20.5 3.5A11.8 11.8 0 0012 1.2 10.8 10.8 0 001.2 12c0 1.9.5 3.7 1.4 5.3L1 23l5.9-1.5A10.7 10.7 0 0012 22.8 10.8 10.8 0 0022.8 12c0-3.1-1.4-5.9-3.9-8.5z" stroke-linecap="round"/><path d="M16.6 13.9c-.2.6-1.3 1.2-1.8 1.2-.5 0-1 0-2-.4-1.2-.5-2.3-1.7-2.7-2.1-.4-.4-.9-1.2-1.1-1.8-.3-.6 0-1 .2-1.3.2-.3.5-.4.7-.4h.4c.2 0 .3 0 .4.3l.6 1.5c.1.2 0 .3 0 .4l-.2.3c-.1.1-.2.2-.1.3.1.2.4.7.9 1.1.6.6 1.1.8 1.3.9.1.1.2.1.3 0l.5-.6c.1-.1.2-.1.4 0l1.5.6c.2 0 .3.1.3.2z"/></svg>
@@ -1519,5 +1540,40 @@
   <a class="whatsapp-float" href="https://wa.me/5533988571697?text=Ol%C3%A1%20Fintria!%20Gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20do%20BPO%20financeiro." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 3.5A11.8 11.8 0 0012 1.2 10.8 10.8 0 001.2 12c0 1.9.5 3.7 1.4 5.3L1 23l5.9-1.5A10.7 10.7 0 0012 22.8 10.8 10.8 0 0022.8 12c0-3.1-1.4-5.9-3.9-8.5z" stroke-linecap="round"/><path d="M16.6 13.9c-.2.6-1.3 1.2-1.8 1.2-.5 0-1 0-2-.4-1.2-.5-2.3-1.7-2.7-2.1-.4-.4-.9-1.2-1.1-1.8-.3-.6 0-1 .2-1.3.2-.3.5-.4.7-.4h.4c.2 0 .3 0 .4.3l.6 1.5c.1.2 0 .3 0 .4l-.2.3c-.1.1-.2.2-.1.3.1.2.4.7.9 1.1.6.6 1.1.8 1.3.9.1.1.2.1.3 0l.5-.6c.1-.1.2-.1.4 0l1.5.6c.2 0 .3.1.3.2z"/></svg>
   </a>
+  <script>
+    // Formulário de contato: envia ao n8n, que cria o lead no CRM do Fintria Admin.
+    (function () {
+      var form = document.getElementById("contactForm");
+      if (!form) return;
+      var msg = document.getElementById("contactMsg");
+      function erro(t) { msg.textContent = t; msg.className = "form-msg erro"; msg.hidden = false; }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var d = new FormData(form);
+        var fone = String(d.get("telefone") || "").replace(/\D/g, "");
+        if (!String(d.get("empresa") || "").trim() || !String(d.get("nome") || "").trim()) return erro("Informe a empresa e o seu nome.");
+        if (!form.elements.email.checkValidity() || !String(d.get("email") || "").trim()) return erro("Informe um e-mail válido.");
+        if (fone.length < 10 || fone.length > 13) return erro("Informe o telefone com DDD.");
+        d.set("telefone", fone);
+        var botao = form.querySelector("button[type=submit]");
+        botao.disabled = true;
+        botao.textContent = "Enviando…";
+        // no-cors: o n8n fica em outro domínio; a resposta não é lida.
+        fetch("https://n8n.fintria.com.br/webhook/fintria-contato", { method: "POST", mode: "no-cors", body: new URLSearchParams(d) })
+          .then(function () {
+            var ok = document.createElement("div");
+            ok.className = "contact-ok";
+            ok.setAttribute("role", "status");
+            ok.textContent = "Recebemos seu contato! Em breve um especialista da Fintria fala com você.";
+            form.replaceWith(ok);
+          })
+          .catch(function () {
+            botao.disabled = false;
+            botao.textContent = "Quero meu diagnóstico";
+            erro("Não foi possível enviar agora. Tente de novo ou fale conosco pelo WhatsApp.");
+          });
+      });
+    })();
+  </script>
 </body>
 </html>
